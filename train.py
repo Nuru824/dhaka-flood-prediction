@@ -1,7 +1,6 @@
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import TimeSeriesSplit
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
@@ -73,10 +72,7 @@ FEATURES = [
 X = df[FEATURES]
 y = df['flood_tomorrow']
 
-# -------------------------------
-# 5. TIME-SERIES SPLIT
-# -------------------------------
-tscv = TimeSeriesSplit(n_splits=5)
+
 # For final evaluation, use the last 20% of data as holdout
 split_idx = int(len(df) * 0.8)
 X_train, X_test = X.iloc[:split_idx], X.iloc[split_idx:]    
